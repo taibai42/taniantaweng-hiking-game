@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>他念他翁：看海线</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <section id="setupScreen" class="screen setup-screen">
+        <header class="masthead">
+          <p class="eyebrow">横断山脉 · 高原徒步生存</p>
+          <h1 id="setupTitle">他念他翁：看海线</h1>
+          <p id="setupLede" class="lede">从拉岗进山，翻过风雪垭口，赶在物资和身体垮掉前抵达揉错。</p>
+        </header>
+
+        <main class="setup-grid">
+          <section class="route-visual" aria-label="他念他翁路线预览">
+            <svg viewBox="0 0 1200 620" role="img" aria-labelledby="mapTitle mapDesc">
+              <title id="mapTitle">他念他翁看海线路线图</title>
+              <desc id="mapDesc">雪山、海子、营地与垭口组成的路线预览</desc>
+              <defs>
+                <linearGradient id="skyGrad" x1="0" x2="1" y1="0" y2="1">
+                  <stop offset="0%" stop-color="#cde8f2" />
+                  <stop offset="48%" stop-color="#f5d19a" />
+                  <stop offset="100%" stop-color="#edf7f5" />
+                </linearGradient>
+                <linearGradient id="ridgeDark" x1="0" x2="1" y1="0" y2="1">
+                  <stop offset="0%" stop-color="#384858" />
+                  <stop offset="100%" stop-color="#1e2833" />
+                </linearGradient>
+                <linearGradient id="ridgeWarm" x1="0" x2="1" y1="0" y2="1">
+                  <stop offset="0%" stop-color="#77604d" />
+                  <stop offset="100%" stop-color="#233746" />
+                </linearGradient>
+                <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+                  <feDropShadow dx="0" dy="16" stdDeviation="16" flood-color="#111827" flood-opacity=".22" />
+                </filter>
+              </defs>
+              <rect width="1200" height="620" rx="0" fill="url(#skyGrad)" />
+              <circle cx="1000" cy="120" r="64" fill="#f5b85c" opacity=".86" />
+              <path d="M0 394 L128 286 L214 334 L334 190 L462 336 L568 226 L720 360 L846 188 L1012 350 L1200 244 L1200 620 L0 620 Z" fill="url(#ridgeWarm)" opacity=".72" />
+              <path d="M0 440 L112 346 L214 380 L322 250 L438 384 L534 298 L660 402 L792 270 L920 392 L1048 306 L1200 380 L1200 620 L0 620 Z" fill="url(#ridgeDark)" filter="url(#softShadow)" />
+              <path d="M322 250 L366 330 L306 298 Z M792 270 L846 354 L754 324 Z M1048 306 L1104 374 L1012 352 Z" fill="#f8fbff" opacity=".9" />
+              <path d="M80 532 C190 492 258 528 374 500 C492 472 562 520 676 492 C808 456 934 496 1080 468 C1138 458 1182 464 1200 468 L1200 620 L0 620 L0 556 C24 548 48 540 80 532 Z" fill="#d8e6df" />
+              <ellipse cx="862" cy="504" rx="148" ry="34" fill="#1c9ac2" opacity=".82" />
+              <ellipse cx="862" cy="502" rx="96" ry="18" fill="#84dbe2" opacity=".7" />
+              <ellipse cx="322" cy="500" rx="82" ry="22" fill="#2f9ea8" opacity=".68" />
+              <path class="preview-route" d="M146 534 C230 486 290 492 354 458 S486 416 534 388 S642 390 694 348 S806 330 876 394 S968 462 1052 438" />
+              <g class="preview-points">
+                <circle cx="146" cy="534" r="12" />
+                <circle cx="354" cy="458" r="12" />
+                <circle cx="534" cy="388" r="12" />
+                <circle cx="694" cy="348" r="12" />
+                <circle cx="876" cy="394" r="12" />
+                <circle cx="1052" cy="438" r="12" />
+              </g>
+            </svg>
+            <div id="routeBadges" class="route-badges">
+              <span>56km</span>
+              <span>4 个 5000m 级垭口</span>
+              <span>6 天窗口</span>
+              <span>揉错晴天隐藏结局</span>
+            </div>
+          </section>
+
+          <section class="loadout-panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">出发准备</p>
+                <h2>预算 <span id="budgetValue">420</span></h2>
+              </div>
+              <button id="resumeButton" class="ghost-button hidden" type="button">继续上次</button>
+            </div>
+
+            <div class="difficulty-row" role="radiogroup" aria-label="难度">
+              <label>
+                <input type="radio" name="difficulty" value="light" checked />
+                <span>轻装马帮</span>
+              </label>
+              <label>
+                <input type="radio" name="difficulty" value="self" />
+                <span>半自助</span>
+              </label>
+              <label>
+                <input type="radio" name="difficulty" value="storm" />
+                <span>雨季硬闯</span>
+              </label>
+            </div>
+
+            <div class="route-selector" role="radiogroup" aria-label="路线">
+              <label>
+                <input type="radio" name="route" value="sea" checked />
+                <span>
+                  <strong>看海线</strong>
+                  <small>56km · 4 垭口 · 适合熟悉系统</small>
+                </span>
+              </label>
+              <label>
+                <input type="radio" name="route" value="yandeng" />
+                <span>
+                  <strong>盐登线</strong>
+                  <small>117km · 6 垭口 · 长线重装</small>
+                </span>
+              </label>
+              <label>
+                <input type="radio" name="route" value="tamei" />
+                <span>
+                  <strong>他梅线</strong>
+                  <small>155km · 8 垭口 · 梅里出山</small>
+                </span>
+              </label>
+            </div>
+
+            <div id="gearList" class="gear-list"></div>
+
+            <div class="setup-actions">
+              <div class="budget-meter">
+                <span>已用 <strong id="spentValue">0</strong> · 剩余 <strong id="remainingValue">420</strong> · 负重 <strong id="weightValue">8.0</strong>kg</span>
+                <div class="meter-track"><span id="budgetFill"></span></div>
+              </div>
+              <button class="ghost-button audio-button" type="button" data-audio-toggle>开启 BGM</button>
+              <button id="startButton" class="primary-button" type="button">进山</button>
+            </div>
+          </section>
+        </main>
+      </section>
+
+      <section id="gameScreen" class="screen game-screen hidden">
+        <header class="game-topbar">
+          <div>
+            <p id="runMeta" class="eyebrow">第 1 天 · 拉岗村</p>
+            <h1 id="placeTitle">他念他翁：看海线</h1>
+          </div>
+          <div class="topbar-actions">
+            <button class="ghost-button audio-button" type="button" data-audio-toggle>开启 BGM</button>
+            <button id="helpButton" class="ghost-button" type="button">路线档案</button>
+            <button id="restartButton" class="ghost-button" type="button">重新开局</button>
+          </div>
+        </header>
+
+        <main class="game-grid">
+          <aside class="map-panel">
+            <div id="routeMap" class="route-map"></div>
+            <div class="trail-note">
+              <span id="nextSegmentName">拉岗村 → 一字泵草甸</span>
+              <strong id="nextSegmentStats">8km · +900m</strong>
+            </div>
+          </aside>
+
+          <section class="play-panel">
+            <div id="sceneCard" class="scene-card"></div>
+            <div id="actionArea" class="action-area"></div>
+          </section>
+
+          <aside class="status-panel">
+            <div class="status-block">
+              <h2>状态</h2>
+              <div id="statBars" class="stat-bars"></div>
+            </div>
+            <div class="status-block">
+              <h2>物资</h2>
+              <div id="inventoryGrid" class="inventory-grid"></div>
+            </div>
+            <div class="status-block">
+              <h2>行记</h2>
+              <div id="logList" class="log-list"></div>
+            </div>
+          </aside>
+        </main>
+      </section>
+
+      <section id="endingScreen" class="screen ending-screen hidden">
+        <div class="ending-card">
+          <p id="endingKicker" class="eyebrow">结局</p>
+          <h1 id="endingTitle">抵达揉错</h1>
+          <p id="endingText"></p>
+          <div id="endingStats" class="ending-stats"></div>
+          <div class="ending-actions">
+            <button id="againButton" class="primary-button" type="button">再走一次</button>
+            <button id="reviewButton" class="ghost-button" type="button">查看行记</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div id="helpOverlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+      <div class="help-card">
+        <button id="closeHelpButton" class="close-button" type="button" aria-label="关闭">×</button>
+        <p class="eyebrow">路线档案</p>
+        <h2 id="helpTitle">大米勇看海子线</h2>
+        <p id="helpBody">拉岗进山，经一字泵、切坛、南加曲隆、双湖、耍拉垭口抵达揉错。游戏内容为原创模拟，不可作为真实出行建议。</p>
+        <dl id="helpFacts">
+          <div><dt>核心景观</dt><dd>大米勇雪山、加米错、乌格曲隆错、双湖、揉错</dd></div>
+          <div><dt>主要风险</dt><dd>高海拔、雨雪冰雹、大雾找路、湿冷营地、下撤困难</dd></div>
+          <div><dt>胜利条件</dt><dd>在状态未崩溃前抵达揉错并完成出山</dd></div>
+        </dl>
+      </div>
+    </div>
+
+    <script src="game.js" defer></script>
+  </body>
+</html>
